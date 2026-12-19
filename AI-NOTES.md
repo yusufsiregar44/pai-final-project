@@ -272,3 +272,23 @@ A running list of what the AI did and what the student did or decided.
 - **AI (Claude Code):** Edited the student's text: used the page's words
   ("locked year", "other weeks"), split the long sentences, and added the
   student's holiday idea as a possible reason that is not checked yet.
+- **Student:** Took a screenshot of the page for the thumbnail.
+- **AI (Claude Code):** Cropped a copy of the screenshot to 16:9
+  (2400 × 1350) and saved it as `thumbnail/thumbnail.png`.
+- **Student:** Asked a second AI tool (Codex) for an independent review of
+  the project, and asked Claude Code how valid the feedback is.
+- **AI (Claude Code):** Rated each point of the review. Confirmed the license
+  point by reading the Jakarta government page: it says the datasets on
+  satudata.jakarta.go.id can be categorized as public domain. Put this in
+  `SOURCES.md` and in the "Data:" line of the page.
+- **Student:** Decided to apply review points A, B, C and D: state the
+  Bernoulli model with two parameters, say exactly when the guess was made,
+  use a more exact question, and state the assumptions of the 95% range.
+- **AI (Claude Code):** Put these four texts on the page, with the wording
+  from the review that the student approved. Kept the course's words
+  "95% range".
+- **Student:** Decided to remove the sentence "I have not checked this yet."
+  from the "What this means" text. Asked for a commit and a pull request to
+  `main`.
+- **AI (Claude Code):** Removed the sentence, committed the work, and opened
+  the pull request.

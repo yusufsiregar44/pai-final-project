@@ -1,4 +1,4 @@
-// Payday Friday Checker: is the Jakarta MRT busier on Fridays in payday week?
+// Payday Friday Checker: is Friday more likely to beat the weekday average during payday weeks on the Jakarta MRT?
 // Counting and conditional probability only. The events and the counts live in paydayStats.ts.
 import {useState, type ReactNode} from 'react';
 import './payday.css';
@@ -75,7 +75,7 @@ function DataLine() {
     <p className="source">
       Data: daily passengers served by public transport in Jakarta ("Jumlah penumpang angkutan umum yang terlayani
       per hari"), from <a href="https://satudata.jakarta.go.id/dataset/jumlah-penumpang-angkutan-umum-yang-terlayani-perhari">Satu Data Jakarta</a> (satudata.jakarta.go.id).
-      License: to be confirmed.
+      License: public domain, as stated by the <a href="https://www.jakarta.go.id/index.php/satu-data">Jakarta government</a>.
     </p>
   );
 }
@@ -210,7 +210,7 @@ function Checker({c}: {c: Counts}) {
           <div>
             <p className="eyebrow">Payday Fridays</p>
             <h1>Payday Friday Checker</h1>
-            <p className="hero-question">Is the Jakarta MRT busier on Fridays in payday week?</p>
+            <p className="hero-question">Is Friday more likely to beat the weekday average during payday weeks on the Jakarta MRT?</p>
           </div>
           <div className="hero-widget">
             <DotGrid mini weeks={trainRows} group={group} label={dotsLabel(c, group)} />
@@ -257,7 +257,9 @@ function Checker({c}: {c: Counts}) {
             </span>
           </div>
           <p className="note">
-            My guess, before counting: I was about 70% sure that Friday wins more often in payday week than in other weeks.
+            My guess: I had previously explored general Friday passenger numbers. Before comparing payday weeks with
+            other weeks, and before opening the locked test set, I was about 70% sure that Friday wins more often in
+            payday week than in other weeks.
           </p>
           <DataLine />
           <p className="source">
@@ -302,6 +304,23 @@ function Checker({c}: {c: Counts}) {
           </ol>
         </Section>
 
+        <Section label="My model">
+          <div className="card">
+            <p>
+              Each week has two possible outcomes. Friday either beats the Monday-to-Thursday average or it does not.
+              I model this as a Bernoulli random variable with two parameters.
+            </p>
+            <ul>
+              <li>θ₁ is the probability that Friday wins during a payday week.</li>
+              <li>θ₂ is the probability that Friday wins during any other week.</li>
+            </ul>
+            <p>
+              I estimated these parameters by counting how often Friday won in each group of training weeks. This gave
+              me θ₁ = {pct(c.pEgivenF)} and θ₂ = {pct(c.pEgivenNotF)}.
+            </p>
+          </div>
+        </Section>
+
         <Section label="Count the weeks">
           <GroupSwitch group={group} onChange={setGroup} />
           <div className="card grid-card">
@@ -334,7 +353,10 @@ function Checker({c}: {c: Counts}) {
         <Section label="How sure can I be?">
           <div className="card">
             <RangeWidget sets={[{name: 'Training', c}]} group={group} />
-            <p>For each kind of week, I can be about 95% sure that the true chance is inside its range.</p>
+            <p>
+              These approximate 95% ranges show how uncertain my estimates are. They assume that the weeks are
+              independent and that the true chances stay the same over time.
+            </p>
             <p>There are only {c.f} payday weeks. A small count gives a shaky number.</p>
             <p>
               The course gives a rough rule: the 95% range is at most plus or minus 1 ÷ √n. n is the number of weeks in
@@ -389,7 +411,7 @@ function Meaning() {
           pattern, with probabilities of 75% and 60%, respectively. These results conflict. They do not give
           sufficient evidence to support my initial belief that Fridays are more likely to be busier during payday
           weeks. I held that belief with 70% confidence. One possible reason for the conflict is that the two periods
-          have a different number of public holidays. I have not checked this yet. The samples are small, with 22 and
+          have a different number of public holidays. The samples are small, with 22 and
           12 payday weeks, so more data is needed to draw a more reliable conclusion.
         </p>
       </div>
