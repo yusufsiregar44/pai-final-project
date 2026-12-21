@@ -292,3 +292,11 @@ A running list of what the AI did and what the student did or decided.
   `main`.
 - **AI (Claude Code):** Removed the sentence, committed the work, and opened
   the pull request.
+- **Student:** Took a new screenshot with the new question and the payday
+  weeks state.
+- **AI (Claude Code):** Cropped it to 16:9 (2128 × 1197) and replaced
+  `thumbnail/thumbnail.png`.
+- **Student:** Asked for a README for the project, with the thumbnail in it.
+- **AI (Claude Code):** Replaced the starter bundle's README with a project
+  README: the question, the model, the results table, how to run it, the
+  data source and the use of AI.
